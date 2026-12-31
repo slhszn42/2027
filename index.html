@@ -2,235 +2,443 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2027 Bizim Yılımız Olsun ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yeniden Biz Olalım ❤️</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            background: linear-gradient(135deg, #ffe6e6, #ffc2d1);
-            font-family: 'Segoe UI', sans-serif;
-            text-align: center;
-            overflow: hidden;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ffe0e9,#ffc1d5,#ffe6ec);
+    color: #71364d;
+    overflow-x: hidden;
+    text-align: center;
+}
 
-        h1 {
-            color: #c2185b;
-            font-size: clamp(25px, 5vw, 38px);
-            margin-bottom: 20px;
-        }
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: appear .7s ease;
+}
 
-        p {
-            color: #74334e;
-            font-size: 18px;
-            line-height: 1.7;
-            max-width: 600px;
-        }
+.screen.active {
+    display: flex;
+}
 
-        .buttons {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            margin-top: 30px;
-            width: 100%;
-        }
+.card {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 28px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 15px 50px rgba(170,50,90,.13);
+    backdrop-filter: blur(12px);
+}
 
-        button {
-            padding: 15px 22px;
-            font-size: 16px;
-            font-weight: bold;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            color: white;
-            box-shadow: 0 5px 15px #0002;
-        }
+h1 {
+    color: #c2185b;
+    font-size: clamp(27px,5vw,42px);
+    margin-bottom: 20px;
+}
 
-        #yesBtn {
-            background: #28a745;
-            transition: transform 0.2s;
-        }
+h2 {
+    color: #c2185b;
+    font-size: 27px;
+}
 
-        #yesBtn:hover {
-            transform: scale(1.08);
-        }
+p {
+    font-size: 17px;
+    line-height: 1.9;
+}
 
-        #noBtn {
-            background: #dc3545;
-            position: relative;
-            z-index: 10;
-            touch-action: none;
-        }
+.emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s infinite;
+}
 
-        #message {
-            display: none;
-            color: #c2185b;
-            font-size: 23px;
-            font-weight: bold;
-            margin-top: 30px;
-            line-height: 1.6;
-            animation: appear 1s ease;
-        }
+button {
+    border: none;
+    padding: 15px 25px;
+    border-radius: 13px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+    transition: .25s;
+}
 
-        .heart {
-            position: fixed;
-            bottom: -30px;
-            font-size: 22px;
-            animation: float 6s linear infinite;
-            pointer-events: none;
-            z-index: 0;
-        }
+button:hover {
+    transform: scale(1.05);
+}
 
-        @keyframes float {
-            to {
-                transform: translateY(-110vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
+.yes {
+    background: #28a745;
+    color: white;
+}
 
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: scale(0.7);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
+.no {
+    background: #dc3545;
+    color: white;
+}
 
-        @media (max-width: 480px) {
-            .buttons {
-                flex-direction: column;
-            }
+.secondary {
+    background: #f5c6d6;
+    color: #9d2857;
+}
 
-            button {
-                width: auto;
-                max-width: 90%;
-            }
-        }
-    </style>
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.letter {
+    background: #fff8f0;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #f4c9d5;
+    text-align: left;
+    line-height: 2;
+    margin: 20px 0;
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: -1;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.13); }
+}
+
+.small {
+    font-size: 14px;
+    opacity: .75;
+}
+
+</style>
 </head>
 
 <body>
 
-    <h1 id="question">
-        2027 bizim yılımız olsun mu? ❤️
-    </h1>
+<!-- EKRAN 1: KARŞILAMA -->
 
-    <p id="description">
-        2026'da yaşadığımız her şeyi geride bırakalım mı?
+<section id="screen1" class="screen active">
+    <div class="card">
+        <div class="emoji">💌</div>
 
-        Belki kırıldık, belki üzdük, belki de birbirimizi
-        anlamakta zorlandık...
+        <h1>Sana küçük bir sürprizim var...</h1>
 
-        Ama ben güzel olan hiçbir şeyi unutmadım.
+        <p>
+            Belki beklemiyordun, belki de ne söyleyeceğimi
+            merak ediyorsun.
+        </p>
 
-        Yeni bir yıl, yeni başlangıçlar ve belki de yeniden biz...
+        <p>
+            Ama bu kez birkaç cümleyle sana anlatmak
+            istediğim şeyler var.
+        </p>
 
-        2027'de yeni umutları, güzel anıları ve hayallerimizi
-        beraber yaşayalım.
-
-        Çünkü ben yeni yıla sensiz değil, seninle girmek istiyorum.
-
-        Bir kez daha elimi tutar mısın? ❤️
-    </p>
-
-    <div class="buttons" id="buttons">
-        <button id="yesBtn">
-            Evet, yeniden biz olalım. ❤️
-        </button>
-
-        <button id="noBtn">
-            Hayır
+        <button class="yes" onclick="showScreen(2)">
+            Mektubu aç ❤️
         </button>
     </div>
+</section>
 
-    <div id="message">
-        ❤️ 2027 bizim yılımız olsun! ❤️
 
-        <br><br>
+<!-- EKRAN 2: MEKTUP -->
 
-        Seni yeniden sevmeye, anlamaya ve
-        seninle güzel günler biriktirmeye hazırım.
+<section id="screen2" class="screen">
+    <div class="card">
+        <div class="emoji">🌹</div>
 
-        <br><br>
+        <h1>Sana söylemek istediklerim...</h1>
 
-        İyi ki yeniden biz... 💕
+        <div class="letter">
+            Bazen hayat istediğimiz gibi ilerlemiyor.
+
+            <br><br>
+
+            Bazen yanlış şeyler söylüyoruz, birbirimizi
+            kırıyoruz, bazen de ne kadar değer verdiğimizi
+            anlatamıyoruz.
+
+            <br><br>
+
+            Belki geçmişte her şey mükemmel değildi.
+            Ama güzel anılarımızın benim için hâlâ
+            ayrı bir yeri var.
+
+            <br><br>
+
+            Ben geçmişi değiştiremiyorum ama geleceğe
+            daha güzel bakabilmeyi istiyorum.
+
+            <br><br>
+
+            Bu yüzden sana küçük bir sorum var...
+        </div>
+
+        <button class="yes" onclick="showScreen(3)">
+            Devamını oku ❤️
+        </button>
     </div>
+</section>
 
-    <script>
-        const noBtn = document.getElementById("noBtn");
-        const yesBtn = document.getElementById("yesBtn");
 
-        function moveButton() {
-            const padding = 15;
+<!-- EKRAN 3: 2027 -->
 
-            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
-            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+<section id="screen3" class="screen">
+    <div class="card">
+        <div class="emoji">✨</div>
 
-            const x = padding + Math.random() * Math.max(0, maxX - padding);
-            const y = padding + Math.random() * Math.max(0, maxY - padding);
+        <h1>2027 bizim yılımız olsun mu?</h1>
 
-            noBtn.style.position = "fixed";
-            noBtn.style.left = x + "px";
-            noBtn.style.top = y + "px";
-        }
+        <p>
+            2026'da kalmayalım...
 
-        // Bilgisayarda fare yaklaşınca kaçar
-        noBtn.addEventListener("mouseenter", moveButton);
+            <br><br>
 
-        // Telefonda dokunmaya çalışınca kaçar
-        noBtn.addEventListener("touchstart", function(e) {
-            e.preventDefault();
-            moveButton();
-        }, { passive: false });
+            Yaşadığımız kırgınlıkları, üzüntüleri
+            ve kötü günleri geride bırakalım.
 
-        // Hayır butonuna tıklanmasını engelle
-        noBtn.addEventListener("click", function(e) {
-            e.preventDefault();
-            moveButton();
-        });
+            <br><br>
 
-        // Evet butonu
-        yesBtn.addEventListener("click", function() {
-            document.getElementById("question").style.display = "none";
-            document.getElementById("description").style.display = "none";
-            document.getElementById("buttons").style.display = "none";
+            Yeni umutları beraber görelim.
+            Yeni anılar biriktirelim.
+            Birlikte gülelim, birlikte hayal kuralım.
 
-            document.getElementById("message").style.display = "block";
-        });
+            <br><br>
 
-        // Uçuşan kalpler
-        function createHeart() {
-            const heart = document.createElement("div");
-            heart.className = "heart";
-            heart.innerHTML = ["❤️", "💕", "💗", "💖"][
-                Math.floor(Math.random() * 4)
-            ];
+            Her şeyin eskisi gibi olmasını değil,
+            bu kez daha güzel olmasını istiyorum.
 
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+            <br><br>
 
-            document.body.appendChild(heart);
+            Çünkü ben yeni bir yıla değil,
+            seninle yeni bir başlangıca inanmak istiyorum.
 
-            setTimeout(() => heart.remove(), 8000);
-        }
+            <br><br>
 
-        setInterval(createHeart, 500);
-    </script>
+            <strong>Bir kez daha elimi tutar mısın? ❤️</strong>
+        </p>
+
+        <div class="buttons">
+            <button class="yes" onclick="showScreen(5)">
+                Evet, yeniden biz olalım. ❤️
+            </button>
+
+            <button class="no" onclick="showScreen(4)">
+                Hayır
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- EKRAN 4: EMİN MİSİN -->
+
+<section id="screen4" class="screen">
+    <div class="card">
+        <div class="emoji">🥺</div>
+
+        <h1>Bir dakika...</h1>
+
+        <h2>Gerçekten emin misin?</h2>
+
+        <p>
+            Bu kadar kolay vazgeçmek istediğine
+            emin misin?
+
+            <br><br>
+
+            Belki her şeyi bir anda düzeltemeyiz.
+            Belki zamana ihtiyacımız vardır.
+
+            <br><br>
+
+            Ama ben yeniden denemeye,
+            birbirimizi daha iyi anlamaya
+            ve güzel günler için çabalamaya hazırım.
+
+            <br><br>
+
+            Sana sadece bir kez daha sormak istiyorum...
+        </p>
+
+        <div class="buttons">
+            <button class="yes" onclick="showScreen(5)">
+                Bir kez daha deneyelim. ❤️
+            </button>
+
+            <button class="secondary" onclick="showScreen(6)">
+                Evet, kararım kesin.
+            </button>
+        </div>
+
+        <p class="small">
+            Ne karar verirsen ver, dürüstlüğün benim için değerli.
+        </p>
+    </div>
+</section>
+
+
+<!-- EKRAN 5: EVET -->
+
+<section id="screen5" class="screen">
+    <div class="card">
+        <div class="emoji">❤️</div>
+
+        <h1>Yeniden Biz! ❤️</h1>
+
+        <p>
+            Biliyor musun, belki de bu sayfayı hazırlarken
+            en çok istediğim şey tam olarak buydu.
+
+            <br><br>
+
+            2027 bizim için güzel bir başlangıç olsun.
+
+            <br><br>
+
+            Birbirimizi daha çok anlayalım.
+            Daha çok gülelim.
+            Birbirimizin kıymetini bilelim.
+
+            <br><br>
+
+            Bu kez sadece güzel günlerde değil,
+            zor günlerde de birbirimizin yanında olalım.
+
+            <br><br>
+
+            <strong>
+                Yeni yılın en güzel dileği benim için sensin.
+            </strong>
+
+            <br><br>
+
+            İyi ki varsın. İyi ki yeniden biz olmayı seçtin. 💗
+        </p>
+
+        <div class="emoji">💑</div>
+
+        <h2>2027 • SEN VE BEN ❤️</h2>
+    </div>
+</section>
+
+
+<!-- EKRAN 6: SON KARAR -->
+
+<section id="screen6" class="screen">
+    <div class="card">
+        <div class="emoji">🌷</div>
+
+        <h1>Anlıyorum...</h1>
+
+        <p>
+            Belki de şu an böyle hissediyorsun.
+
+            <br><br>
+
+            Seni kararından döndürmek için
+            zorlamak istemiyorum.
+
+            <br><br>
+
+            Sadece bilmeni isterim ki güzel anılarımız
+            benim için her zaman değerli kalacak.
+
+            <br><br>
+
+            Umarım 2027 sana mutluluk,
+            huzur ve güzellikler getirir.
+
+            <br><br>
+
+            Kendine iyi bak. ❤️
+        </p>
+    </div>
+</section>
+
+
+<script>
+
+// Ekran geçişleri
+function showScreen(number) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+// Uçuşan romantik kalpler
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = ["❤️","💕","💗","💖","🌸"];
+
+    heart.innerText = hearts[
+        Math.floor(Math.random() * hearts.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
+}
+
+setInterval(createHeart, 600);
+
+</script>
 
 </body>
 </html>
